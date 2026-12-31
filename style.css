@@ -92,5 +92,82 @@ footer{background:rgba(1,5,15,.9);padding:42px 0;text-align:center;border-top:1p
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.show{opacity:1;transform:none}
 @media(max-width:860px){.hero-container{grid-template-columns:1fr;text-align:center}.hero-buttons{justify-content:center}.hero-description{margin-inline:auto}#info{text-align:left}.about{grid-template-columns:1fr}.photo-wrap{max-width:230px;margin:auto}}
-@media(max-width:620px){.nav-links{display:none}.navbar{justify-content:center}}
+
+/* Mobile navigation */
+.logo {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin: 5px 0;
+  background: var(--primary);
+  transition: transform .25s, opacity .25s;
+}
+
+@media (max-width: 620px) {
+  .navbar {
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .3);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 11px 8px;
+  }
+
+  .nav-links li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.project-card{transition:none}.caret{animation:none}}
