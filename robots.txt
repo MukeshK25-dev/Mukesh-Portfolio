@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mukeshk25-dev.github.io/Mukesh-Portfolio/sitemap.xml
